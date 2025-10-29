@@ -428,7 +428,14 @@ class HighwayEnv(gym.Env):
             DistanceTravelled = 0
         self.TotalReward += reward
         # DistanceTravelled = Vehicle_Params[self.AutoCarID][tc.VAR_DISTANCE]
-        return self.state, reward, self.end, DistanceTravelled,self.numberOfLaneChanges, self.numberOfOvertakes, {}
+        # return self.state, reward, self.end, DistanceTravelled,self.numberOfLaneChanges, self.numberOfOvertakes, {}
+
+        info = {
+            'vehpos': DistanceTravelled,
+            'lane_changes': self.numberOfLaneChanges,
+            'overtakes': self.numberOfOvertakes
+        }
+        return self.state, reward, self.end, info
 
     def reset(self):
         self.end = False

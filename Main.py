@@ -1,3 +1,5 @@
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 # import numpy as np
 # import gym
 # from keras.models import Sequential
@@ -35,7 +37,7 @@
 
 import numpy as np
 import random as rn
-import tensorflow as tf
+# import tensorflow as tf
 import math
 import os
 import scipy.stats
@@ -46,12 +48,12 @@ os.environ["PATH"] += os.pathsep + 'C:/Program Files (x86)/Graphviz2.38/bin/'
 np.random.seed(42)
 rn.seed(12345)
 #gpu_options = tf.GPUOptions(per_process_gpu_memory_fraction=0.3)
-session_conf = tf.ConfigProto(intra_op_parallelism_threads=1, inter_op_parallelism_threads=1)
+# session_conf = tf.ConfigProto(intra_op_parallelism_threads=1, inter_op_parallelism_threads=1)
 #session_conf = tf.ConfigProto(allow_soft_placement=True, log_device_placement=True)
 tf.set_random_seed(1234)
-sess = tf.Session(graph=tf.get_default_graph(), config=session_conf)
-from keras import backend as keras
-keras.set_session(sess)
+# sess = tf.Session(graph=tf.get_default_graph(), config=session_conf)
+# from keras import backend as keras
+# keras.set_session(sess)
 
 import gym
 from collections import deque
@@ -203,7 +205,11 @@ def trainOrTest(batch_size, episodes, training):
         # Step through the episode until MAX_STEPS is reached
         for steps in range(MAX_STEPS):
             action = agent.act(state, use_epsilon=training)
-            next_state, reward, done, vehpos, tempNumberofLaneChanges, tempNumberofOvertakes, _ = env.step(action)
+            # next_state, reward, done, vehpos, tempNumberofLaneChanges, tempNumberofOvertakes, _ = env.step(action)
+            next_state, reward, done, info = env.step(action)
+            vehpos = info.get('vehpos', 0)
+            tempNumberofLaneChanges = info.get('lane_changes', 0)
+            tempNumberofOvertakes = info.get('overtakes', 0)
             dummydone = done  # keep a copy of whether collision has occured as it is also used for finding the last step for replay
             if steps == MAX_STEPS -1:
                 done = True

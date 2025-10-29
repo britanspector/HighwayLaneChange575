@@ -15,7 +15,7 @@
         <no-step-log value="true"/>
     </report>
     <gui_only>
-        <quit-on-end value="true" />
+        <quit-on-end value="false" />
         <start value="true" />
     </gui_only>
     <random_numberType>
