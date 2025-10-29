@@ -1,4 +1,4 @@
-import tensorflow.compat.v1 as tf
+import tensorflow.compat.v1 as tf  # to be compatible with TF 1.x code
 tf.disable_v2_behavior()
 # import numpy as np
 # import gym
@@ -49,7 +49,7 @@ np.random.seed(42)
 rn.seed(12345)
 #gpu_options = tf.GPUOptions(per_process_gpu_memory_fraction=0.3)
 # session_conf = tf.ConfigProto(intra_op_parallelism_threads=1, inter_op_parallelism_threads=1)
-#session_conf = tf.ConfigProto(allow_soft_placement=True, log_device_placement=True)
+# session_conf = tf.ConfigProto(allow_soft_placement=True, log_device_placement=True)
 tf.set_random_seed(1234)
 # sess = tf.Session(graph=tf.get_default_graph(), config=session_conf)
 # from keras import backend as keras
